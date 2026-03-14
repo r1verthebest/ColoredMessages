@@ -1,0 +1,23 @@
+name: ColoredMessages
+version: 1.0
+main: me.r1ver.colors.Main
+api-version: 1.8
+
+commands:
+  cor:
+   description: Comando principal para escolher cores de chat.
+   usage: /cor <cor/remover>
+   
+permissions:
+ colors.red:
+  description: Permite usar a cor vermelha.
+  default: op
+ colors.green:
+  description: Permite usar a cor verde.
+  default: op
+ colors.blue:
+  description: Permite usar a cor azul.
+  default: op
+ colors.yellow:      
+  description: Permite usar a cor amarela.
+  default: op
