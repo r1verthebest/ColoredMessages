@@ -20,7 +20,7 @@ public class ColorCommand implements CommandExecutor {
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
 		if (!(sender instanceof Player)) {
-			sender.sendMessage("§cApenas jogadores podem usar este comando.");
+			sender.sendMessage("Â§cApenas jogadores podem usar este comando.");
 			return true;
 		}
 
@@ -35,47 +35,40 @@ public class ColorCommand implements CommandExecutor {
 		String action = args[0].toUpperCase();
 		if (action.equals("REMOVER")) {
 			colorManager.removeColor(uuid);
-			p.sendMessage("§aSua cor de chat foi resetada para o padrão.");
+			p.sendMessage("Â§aSua cor de chat foi resetada para o padrÃ£o.");
 			return true;
 		}
 
 		int timeLeft = colorManager.getRemainingCooldown(uuid);
 		if (timeLeft > 0 && !p.hasPermission("colors.bypass")) {
-			p.sendMessage("§cAguarde " + timeLeft + "s para trocar de cor novamente.");
+			p.sendMessage("Â§cAguarde " + timeLeft + "s para trocar de cor novamente.");
 			return true;
 		}
 		try {
 			ChatColor selecionada = ChatColor.valueOf(action);
 
 			if (!selecionada.isColor()) {
-				p.sendMessage("§cUse apenas cores, formatações (como Negrito) não são permitidas.");
+				p.sendMessage("Â§cUse apenas cores, formataÃ§Ãµes (como Negrito) nÃ£o sÃ£o permitidas.");
 				return true;
 			}
 
 			if (!p.hasPermission("colors." + selecionada.name().toLowerCase())) {
-				p.sendMessage("§cVocê não tem permissão para a cor §f" + selecionada.name() + "§c.");
+				p.sendMessage("Â§cVocÃª nÃ£o tem permissÃ£o para a cor Â§f" + selecionada.name() + "Â§c.");
 				return true;
 			}
 
 			colorManager.setColor(uuid, selecionada);
 			colorManager.setCooldown(uuid); // IMPORTANTE: Ativa o cooldown aqui!
 
-			p.sendMessage("§aSucesso! Agora você está falando em " + selecionada + selecionada.name() + "§a.");
+			p.sendMessage("Â§aSucesso! Agora vocÃª estÃ¡ falando em " + selecionada + selecionada.name() + "Â§a.");
 
 		} catch (IllegalArgumentException e) {
-			p.sendMessage("§cA cor §f" + args[0] + "§c não existe.");
-			enviarAjuda(p);
+			p.sendMessage("Â§cA cor Â§f" + args[0] + "Â§c nÃ£o existe.");
+		    p.sendMessage(" Â§f/cor <nome> Â§7- Escolher uma cor.");
+		    p.sendMessage(" Â§f/cor remover Â§7- Resetar sua cor.");
+		    p.sendMessage(" Â§7OpÃ§Ãµes: Â§cREDÂ§7, Â§aGREENÂ§7, Â§9BLUEÂ§7, Â§eYELLOWÂ§7, Â§6GOLDÂ§7...");
 		}
 
 		return true;
-	}
-
-	private void enviarAjuda(Player p) {
-		p.sendMessage("");
-		p.sendMessage(" §b§lSISTEMA DE CORES");
-		p.sendMessage(" §f/cor <nome> §7- Escolher uma cor.");
-		p.sendMessage(" §f/cor remover §7- Resetar sua cor.");
-		p.sendMessage(" §7Opções: §cRED§7, §aGREEN§7, §9BLUE§7, §eYELLOW§7, §6GOLD§7...");
-		p.sendMessage("");
 	}
 }
